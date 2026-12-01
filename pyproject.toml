@@ -1,6 +1,6 @@
 [project]
 name = "piou"
-version = "0.38.3"
+version = "0.38.4"
 description = "A CLI toolkit"
 authors = [{ name = "Julien Brayere", email = "julien.brayere@obitrain.com" }]
 license = "MIT"

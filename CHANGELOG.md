@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.38.4 (2026-12-01)
+
+### Fix
+
+  - type `piou.formatter.RichFormatter` as a class so `RichFormatter()` type-checks downstream; the runtime fallback to `None` without rich is unchanged (#114)
+
 ## 0.38.3 (2026-11-10)
 
 ### Fix

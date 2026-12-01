@@ -1466,7 +1466,7 @@ wheels = [
 
 [[package]]
 name = "piou"
-version = "0.38.3"
+version = "0.38.4"
 source = { editable = "." }
 dependencies = [
     { name = "rich" },
