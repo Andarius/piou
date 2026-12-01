@@ -22,7 +22,7 @@ CI runs these on Python 3.10 to 3.15; run them before opening a PR:
 
 ```bash
 uv run ruff check . && uv run ruff format --check .
-uv run pyright
+uv run ty check
 uv run pytest
 ./bin/run-examples.sh
 ```
