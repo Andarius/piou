@@ -42,9 +42,7 @@ jobs:
         run: uv run ruff format --check .
         
       - name: Running type checking
-        run: uv run pyright
-        env:
-          PYRIGHT_PYTHON_GLOBAL_NODE: true
+        run: uv run ty check
           
       - name: Run tests
         run: uv run pytest -vv --junitxml=tests/junit.xml

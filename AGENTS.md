@@ -21,7 +21,7 @@ Setup, workflow, PR and release conventions: see `CONTRIBUTING.md`.
 
 ## Stack
 
-- Python >=3.10 (CI: 3.10 to 3.15), uv, ruff, pyright (includes `tests/` and `examples/`), pytest, commitizen.
+- Python >=3.10 (CI: 3.10 to 3.15), uv, ruff, ty (includes `tests/` and `examples/`), pytest, commitizen.
 - Runtime dependency: `rich` only; `textual` (and `watchfiles`) are optional extras. Never add a runtime dependency.
 - Import time is benchmarked on `master` and `import-bench`-labelled PRs (`./bin/bench-imports.sh`); keep
   `rich`/`textual` imports lazy and keep the `__lazy_modules__` declarations (effective on 3.15+).
@@ -31,7 +31,7 @@ Setup, workflow, PR and release conventions: see `CONTRIBUTING.md`.
 ```bash
 uv sync --all-extras --all-groups
 uv run ruff check . && uv run ruff format --check .
-uv run pyright
+uv run ty check
 uv run pytest                    # TUI snapshots: add --snapshot-update only for intended UI changes
 ./bin/run-examples.sh
 ```

@@ -1171,7 +1171,7 @@ def choices_cli():
 
     @cli.command(cmd="hidden", help="Hidden choices")
     def hidden(
-        secret: str = CommandOption(  # pyright: ignore[reportArgumentType]
+        secret: str = CommandOption(  # ty: ignore[invalid-parameter-default]  # piou resolves the default at runtime
             default="a",
             keyword_args=("-s", "--secret"),
             help="Secret",

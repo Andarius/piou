@@ -119,7 +119,7 @@ def extract_optional_type(t: Any):
     _origin = get_origin(t)
     if _origin is Union or _origin is UnionType:
         types = tuple(x for x in get_args(t) if x is not NoneType)
-        return Union[types]  # type: ignore
+        return Union[types]
     return t
 
 
@@ -339,7 +339,7 @@ class CommandOption(Generic[T]):
     choices: list[T] | Callable[[], list[T]] | Callable[[], Coroutine[Any, Any, list[T]]] | None = None
 
     _name: str | None = field(init=False, default=None)
-    _data_type: type[T] = field(init=False, default=Any)  # pyright: ignore[reportAssignmentType]
+    _data_type: type[T] = field(init=False, default=cast("type[T]", Any))
     _literal_values: list = field(init=False, default_factory=list)
 
     # Only for literal types
@@ -451,7 +451,7 @@ class CommandOption(Generic[T]):
         # Handle partial(async_fn) — callable that returns an awaitable
         if isawaitable(_choices):
             _choices = await _choices
-        return self.literal_values or _choices
+        return self.literal_values or cast("list[T] | None", _choices)
 
     def validate(self, value: str) -> T:
         # Auto-disable existence check for MaybePath
@@ -463,7 +463,7 @@ class CommandOption(Generic[T]):
             choices=self.get_choices(),
             raise_path_does_not_exist=_raise_path,
         )
-        return _value  # type: ignore
+        return _value
 
 
 def Option(

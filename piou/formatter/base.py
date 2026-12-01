@@ -70,9 +70,9 @@ def get_usage(
 
 def get_options_str(
     options: list[CommandOption],
-) -> list[tuple[str | None, str, CommandOption]]:
+) -> list[tuple[str | None, str | None, CommandOption]]:
     """Returns a list of tuples containing the name, other arguments, and the option itself."""
-    lines = []
+    lines: list[tuple[str | None, str | None, CommandOption]] = []
     for _option in options:
         if len(_option.keyword_args) == 0:
             name = None

@@ -87,7 +87,8 @@ def exception_main(
     use_rich: bool = Option(False, "--rich/--no-rich", help="Use Rich traceback formatting"),
 ):
     """Test traceback formatting. Use --rich to see Rich's formatted traceback."""
-    cli.formatter.use_rich_traceback = use_rich  # pyright: ignore[reportAttributeAccessIssue]
+    if isinstance(cli.formatter, RichFormatter):
+        cli.formatter.use_rich_traceback = use_rich
     raise ValueError("Something went wrong!")
 
 
