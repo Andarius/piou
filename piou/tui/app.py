@@ -4,7 +4,7 @@ import shlex
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, cast
 from urllib.parse import urlsplit
 from urllib.request import url2pathname
 
@@ -709,7 +709,7 @@ class TuiApp(App):
         """Update a rule's line style and/or CSS class."""
         rule = self.query_one(f"#{rule_id}", Rule)
         if line_style is not None:
-            rule.line_style = line_style  # type: ignore[assignment]
+            rule.line_style = cast("Any", line_style)
         if add_class is not None:
             rule.add_class(add_class)
         if remove_class is not None:

@@ -237,7 +237,7 @@ class TestMaybePath:
         from piou.utils import CommandOption, MaybePath
 
         opt = CommandOption("value")
-        opt.data_type = MaybePath if path_type == "MaybePath" else Path  # type: ignore[assignment]
+        opt.data_type = MaybePath if path_type == "MaybePath" else Path  # ty: ignore[invalid-assignment]  # intentionally not `type[str]`
         assert opt.is_optional_path is expected
 
     def test_cli_with_optional_path(self):
@@ -365,7 +365,7 @@ class TestChoices:
 
         opt = CommandOption(None, choices=choices)
         with pytest.raises(ValueError, match="Pick either a Literal type or choices"):
-            opt.data_type = Literal["foo"]  # type: ignore[assignment]
+            opt.data_type = Literal["foo"]  # ty: ignore[invalid-assignment]  # Literal is not a `type[None]`
 
     def test_choices(self):
         """Test that choices can be an async function."""

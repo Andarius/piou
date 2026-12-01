@@ -948,3 +948,12 @@ def test_invalid_value_error_neutralizes_untrusted_values(formatter_cls, capsys)
     assert "[bold]x[/bold]" in output
     assert "/pq/" in output
     assert "[red]v" in output
+
+
+def test_rich_formatter_is_typed_as_a_class():
+    """`ty check` fails here if `RichFormatter` is typed as optional (`type[RichFormatter] | None`)."""
+    from typing_extensions import assert_type
+
+    from piou.formatter import RichFormatter
+
+    assert_type(RichFormatter(), RichFormatter)

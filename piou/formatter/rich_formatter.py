@@ -180,7 +180,7 @@ class RichFormatter(Formatter):
             ]
         )
 
-    def print_rows(self, rows: list[tuple[str, str | None]]):  # pyright: ignore[reportIncompatibleMethodOverride]
+    def print_rows(self, rows: list[tuple[str, str | None]]):  # ty: ignore[incompatible-method-override]  # narrows the base `*args` signature
         table = Table(show_header=False, box=None, padding=(0, self.col_space))
         table.add_column(width=self.col_size)
         table.add_column()
