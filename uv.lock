@@ -1425,16 +1425,16 @@ wheels = [
 
 [[package]]
 name = "niquests"
-version = "3.21.3"
+version = "3.21.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "charset-normalizer" },
     { name = "urllib3-future" },
     { name = "wassima", marker = "sys_platform != 'emscripten'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/0b/e1/e73e2cdb3374e7b442d708de6f87555f00faa4fdb3e347d5ae6df66d472a/niquests-3.21.3.tar.gz", hash = "sha256:6fd476cd2612da6690df6162bb4f314970695bc32ccb68033208d390bb1ac679", size = 1103048, upload-time = "2026-11-09T07:05:00.389Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/fa/75/04e476d626a9d133a3e6ffb828afcd7980302fca0c7b9b273df3ff7f3828/niquests-3.21.5.tar.gz", hash = "sha256:3304d0a0ef31502549f1eaef10d2687ec50bf99281f8dfc1ef428fdcc191b787", size = 1103230, upload-time = "2026-12-11T16:01:45.39Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/54/72/4a0ba16f82c2d66854480079f5d6eee25be14025e171a2c25566d0c82db2/niquests-3.21.3-py3-none-any.whl", hash = "sha256:fce4988339389965418ab4ef94f7f246dba648cbeffa90cca33f801b882d3d7a", size = 229403, upload-time = "2026-11-09T07:04:58.352Z" },
+    { url = "https://files.pythonhosted.org/packages/c2/00/dd8a6a196ec419ed6cb3dd15e02ade6ee356907743e608650493664a88b5/niquests-3.21.5-py3-none-any.whl", hash = "sha256:9a26787565bdb7d83412d6077439ef1f0a936a7d42cc6c1fd2be0bb276b1d803", size = 229407, upload-time = "2026-12-11T16:01:43.79Z" },
 ]
 
 [[package]]
@@ -1536,14 +1536,14 @@ dev = [
     { name = "ruff", specifier = ">=0.17.7" },
     { name = "textual", specifier = ">=8.2.8" },
     { name = "textual-dev", specifier = ">=1.8.0" },
-    { name = "ty", specifier = ">=1.3.0" },
+    { name = "ty", specifier = ">=1.4.0" },
     { name = "watchfiles", specifier = ">=1.3.0" },
 ]
 docs = [{ name = "mkdocs-material", marker = "python_full_version >= '3.11'", specifier = ">=9.8.2" }]
 examples = [
     { name = "aiohttp", specifier = ">=3.14.5" },
     { name = "httpx", extras = ["http2"], specifier = ">=0.29.0" },
-    { name = "niquests", specifier = ">=3.21.3" },
+    { name = "niquests", specifier = ">=3.21.5" },
     { name = "textual", specifier = ">=8.2.8" },
 ]
 tui = [{ name = "textual", specifier = ">=8.2.8" }]
