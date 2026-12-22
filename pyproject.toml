@@ -68,7 +68,7 @@ docs = [
 ]
 
 bump = [
-    "commitizen>=4.20.1",
+    "commitizen>=4.20.2",
 ]
 examples = [
     { include-group = "tui" },
