@@ -437,6 +437,9 @@ wheels = [
 name = "commitizen"
 version = "4.21.0"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.11'",
+]
 dependencies = [
     { name = "argcomplete" },
     { name = "charset-normalizer" },
@@ -450,11 +453,37 @@ dependencies = [
     { name = "questionary" },
     { name = "termcolor" },
     { name = "tomlkit" },
-    { name = "typing-extensions", marker = "python_full_version < '3.11'" },
+    { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/f2/23/af17210c670e06ec3f3b71a7cc839a0d5fd979a677fd50db0d0d18ff809d/commitizen-4.21.0.tar.gz", hash = "sha256:5147cb15aef72228ea41c8de4e98a5ccbbf6a8fea6110dd2c66d5aa84903b997", size = 74642, upload-time = "2026-12-22T07:41:57.937Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/44/d6/3eb737bf387f5b6fd87d8f27ad8c9347f7f686f7e7dbed601ecb85ebccb2/commitizen-4.21.0-py3-none-any.whl", hash = "sha256:2e0e910529f0d838312df374e5f9346644c23acdfd0cab1e00e805a87cbba89e", size = 92844, upload-time = "2026-12-22T07:41:56.485Z" },
+]
+
+[[package]]
+name = "commitizen"
+version = "4.21.1"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.11'",
+]
+dependencies = [
+    { name = "argcomplete" },
+    { name = "charset-normalizer" },
+    { name = "colorama" },
+    { name = "decli" },
+    { name = "deprecated" },
+    { name = "jinja2" },
+    { name = "packaging" },
+    { name = "prompt-toolkit" },
+    { name = "pyyaml" },
+    { name = "questionary" },
+    { name = "termcolor" },
+    { name = "tomlkit" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/f1/98/60e3880e8fce2bfff77c8e91bfab9a4dba4348516aedb3a959a8b5c32483/commitizen-4.21.1.tar.gz", hash = "sha256:13d96141f10ea4f011c3883a44f0cfc25076a7e0afe3ba0a2f4a110635f85c8d", size = 74643, upload-time = "2026-12-23T13:00:33.215Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1d/c8/9938d3c08b9702eb9b144d2673782f31e1ef97a8fd0ab53407167be8e8ae/commitizen-4.21.1-py3-none-any.whl", hash = "sha256:cbf92d045a5f0bb1693bb6a00fc0d620ffba4674f52f0171708c0b93f050f5c2", size = 92709, upload-time = "2026-12-23T13:00:31.576Z" },
 ]
 
 [[package]]
@@ -1484,7 +1513,8 @@ tui-reload = [
 
 [package.dev-dependencies]
 bump = [
-    { name = "commitizen" },
+    { name = "commitizen", version = "4.21.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "commitizen", version = "4.21.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
 dev = [
     { name = "prek" },
@@ -1526,7 +1556,7 @@ requires-dist = [
 provides-extras = ["tui", "tui-reload"]
 
 [package.metadata.requires-dev]
-bump = [{ name = "commitizen", specifier = ">=4.20.2" }]
+bump = [{ name = "commitizen", specifier = ">=4.20.5" }]
 dev = [
     { name = "prek", specifier = ">=0.6.1" },
     { name = "pytest", specifier = ">=9.2.0" },
