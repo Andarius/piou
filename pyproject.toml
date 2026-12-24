@@ -59,7 +59,7 @@ dev = [
     "pytest-cov>=7.1.0",
     "pytest-textual-snapshot>=1.0.0",
     "ruff>=0.17.8",
-    "prek>=0.6.1",
+    "prek>=0.6.2",
 ]
 
 docs = [
@@ -68,13 +68,13 @@ docs = [
 ]
 
 bump = [
-    "commitizen>=4.20.5",
+    "commitizen>=4.20.6",
 ]
 examples = [
     { include-group = "tui" },
     "aiohttp>=3.14.5",
     "httpx[http2]>=0.29.0",
-    "niquests>=3.21.5",
+    "niquests>=3.21.6",
 ]
 
 
